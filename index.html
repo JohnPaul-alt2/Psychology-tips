@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Psychology Tips — For Trizah</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>🧠 Psychology Tips</h1>
+      <p class="tag">Dedicated to Trizah — Reflect • Learn • Grow</p>
+    </div>
+    <div class="header-actions">
+      <button id="dailyOpen" class="icon-btn">🌟 Daily</button>
+      <button id="settingsBtn" class="icon-btn">⚙️</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="controls">
+      <div id="categories" class="categories"></div>
+      <div class="control-row">
+        <button id="shuffleAll" class="primary">🔀 Shuffle All</button>
+        <button id="randomAgain" class="secondary">🔁 Another</button>
+      </div>
+    </div>
+
+    <div id="tipCard" class="tip-card">
+      <div id="tipHeader" class="tip-header">💡 Pick a category to reveal a tip</div>
+      <div id="tipBody" class="tip-body"></div>
+      <div class="tip-actions">
+        <button id="copyTip" class="small">📋 Copy</button>
+        <button id="saveFav" class="small">❤️ Save</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="main-grid">
+    <aside class="sidebar">
+      <h3>Your Favorites</h3>
+      <div id="favoritesList" class="favorites-list">No favorites yet — save a tip ❤️</div>
+      <div class="sidebar-actions">
+        <button id="backupFavorites">⬇️ Backup</button>
+        <label for="restoreFile" class="btn-file">⬆️ Restore</label>
+        <input id="restoreFile" type="file" accept="application/json" hidden />
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="search-wrap">
+        <input id="searchInput" placeholder="🔍 Search tips (across all categories)" />
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal">
+    <div class="modal-box">
+      <button id="closeSettings" class="close">✖</button>
+      <h2>⚙️ Settings</h2>
+
+      <div class="setting-row">
+        <span>🌙 Dark Mode</span>
+        <button id="darkModeToggle" class="toggle-btn">Toggle</button>
+      </div>
+
+      <div class="setting-row">
+        <span>🎶 Background Music</span>
+        <button id="musicToggle" class="toggle-btn">Toggle</button>
+      </div>
+
+      <div class="setting-row">
+        <span>🔔 Browser Notifications</span>
+        <button id="notifyToggle" class="toggle-btn">Request</button>
+      </div>
+
+      <hr />
+
+      <h3>Favorites</h3>
+      <div class="setting-row">
+        <span>⬇️ Download Backup</span>
+        <button id="backupBtn">Download</button>
+      </div>
+      <div class="setting-row">
+        <span>🗑️ Reset All</span>
+        <button id="resetSettings" class="danger">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily Tip Modal -->
+  <div id="dailyModal" class="modal">
+    <div class="modal-box small">
+      <button id="closeDaily" class="close">✖</button>
+      <h3>🌟 Tip of the Day</h3>
+      <p id="dailyTipText" class="daily-text"></p>
+      <div class="modal-actions">
+        <button id="dailySave" class="small">❤️ Save</button>
+        <button id="dismissDaily" class="small">Dismiss for today</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer dedication -->
+  <footer class="dedication">Made with ❤️ for <strong>Trizah</strong></footer>
+
+  <!-- Sounds -->
+  <audio id="dingSound" src="https://assets.mixkit.co/sfx/download/mixkit-bell-notification-933.wav" preload="auto"></audio>
+  <audio id="saveSound" src="https://assets.mixkit.co/sfx/download/mixkit-select-click-1109.wav" preload="auto"></audio>
+  <!-- Background music (optional) -->
+  <audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
